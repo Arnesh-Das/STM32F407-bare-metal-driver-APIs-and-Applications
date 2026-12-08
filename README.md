@@ -105,21 +105,13 @@ These drivers were written and debugged incrementally (GPIO → SPI → I2C
 - missing "clear field before OR-ing in" on multi-bit register fields
 - `while(len >= 0)` on an unsigned length (infinite loop / underflow)
 - read/write direction mixed up in receive functions
-- wrong register (SR vs CR1) used for flag-clear vs config bits
 - config-struct fields being checked against the wrong field entirely
-  (copy-paste between similar peripherals)
+  
 
 `stm32f407xx.h` (base register map + struct layout + NVIC/IRQ numbers)
 and the shared `stm32f407xx_nvic.c` helper were written specifically for
 this repo, since the peripheral driver files that started it assumed a
 base header existed already.
 
-Tested by compilation/logic review only — not yet flashed to hardware.
-Treat as a work-in-progress driver library, not a production HAL.
 
-## Remaining TODO
 
-- Slave-mode I2C event handling (currently master-only on the interrupt path)
-- USART hardware flow control validation on real CTS/RTS-wired hardware
-- A CMake/Makefile build target and a linker script, so this can be
-  built standalone instead of dropped into an existing IDE project
